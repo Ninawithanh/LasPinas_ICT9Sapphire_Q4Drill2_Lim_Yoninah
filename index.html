@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Q4 Drill 1 </title>
+
+    <style>
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin-top: 80px;
+            background-color: rgb(255, 171, 148);
+        }
+
+        .container {
+            background-color: rgb(255, 156, 129);
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 5px solid rgb(198, 103, 77);
+            border-radius: 15px;
+        }
+
+        input {
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: rgb(205, 135, 115);
+            border: 2px solid rgb(128, 82, 68);
+            border-radius: 10px;
+
+        }
+
+        output {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1> Heat Index Checker </h1>
+        <br>
+        <details>
+            <summary> Note </summary>
+            <p> Input the temperate (C°) and humidity (%), then click Check to see the heat index and its status. </p>
+        </details>
+        <br>
+
+        <h2> Degree in C° </h2>
+        <input type="number" id="celsius" placeholder="Input Degree Value">
+        <h2> Humidity in & </h2>
+        <input type="number" id="humidity" placeholder="Input Percentage Value">
+        <button onclick="evaluateIndex()"> Check </button>
+    </div>
+
+    <script>
+
+        function evaluateIndex(){
+            var celsiusTemperature = document.getElementById("celsius").value;
+            var humidityNumber = document.getElementById("humidity").value;
+
+            celsiusTemperature = Number(celsiusTemperature);
+            humidityNumber = Number(humidityNumber);
+
+            heatIndex = celsiusTemperature + (0.33 * humidityNumber) - 4
+
+            switch(true){
+            case (heatIndex <= 27):
+            status= "Comfortable / Cool ";
+            break; 
+
+            case (heatIndex <= 32):
+            status= "Warm";
+            break; 
+
+            case (heatIndex <= 37):
+            status= "Hot";
+            break; 
+
+            case (heatIndex <= 41):
+            status= "Very hot / caution";
+            break; 
+
+            default:
+            status = "Extreme Heat/Danger"
+            }
+            
+            if (status === "Comfortable/Cool"){
+                alert("Comgortable/Cool");
+                return;}
+            if (status === "Warm"){
+                alert("Warm");
+                return;}
+            if (status === "Hot"){
+                alert("Hot");
+                return;}
+            if (status === "Very Hot/Caution"){
+                alert("Very Hot/Caution");
+                return;}
+            if (status === "Extreme Heat/Danger"){
+                alert("Extreme Heat/Danger");
+                return;}
+
+        }
+
+    </script>
+    
+</body>
+</html>
